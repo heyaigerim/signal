@@ -3,6 +3,8 @@
 
 This repo contains a fully executed pipeline that transforms a 150-record raw advisor CSV into a scored, enriched outbound list with personalized email drafts for the top 5 net-new prospects.
 
+**Notebook:** [`hazel_pipeline.ipynb`](./hazel_pipeline.ipynb)
+
 ---
 
 ## What This Builds
@@ -80,7 +82,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 hazel_pipeline.ipynb
 ```
 
-M3 takes approximately 3 minutes — the rate limiter sleeps between batches to stay within the 20 enrichment calls/minute and 28 CRM search calls/minute limits. This is expected behavior.
+M3 takes approximately 3 minutes — the rate limiter sleeps between batches to stay within the 20 enrichment calls/minute and 30 CRM search calls/minute limits. This is expected behavior.
 
 ---
 
