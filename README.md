@@ -1,118 +1,92 @@
-# Hazel AI — GTM Pipeline Take-Home
+# Hazel AI GTM Engineer Take-Home
 **Aigerim Kurmanbekova · April 2026**
 
----
-
-## What This Is
-
-A Jupyter Notebook pipeline that transforms a raw 150-record advisor CSV into a prioritized, enriched outbound list with personalized cold email drafts for the top 5 net-new prospects.
-
-**Four milestones:**
-- **M1** — Data cleaning & quality audit
-- **M2** — ICP-aligned scoring model (100-pt) with knockout rules
-- **M3** — CRM deduplication + AdvizorPro enrichment via live APIs
-- **M4** — Claude-generated personalized outreach emails (top 5)
+This repo contains a fully executed pipeline that transforms a 150-record raw advisor CSV into a scored, enriched outbound list with personalized email drafts for the top 5 net-new prospects.
 
 ---
 
-## Files
+## What This Builds
 
-| File | Description |
-|------|-------------|
-| `hazel_pipeline.ipynb` | Main deliverable — fully executed notebook with all outputs |
-| `advisors_raw_dataset (1).csv` | Raw input data (150 advisor records) |
-| `mock_server (1).py` | Mock API server (AdvizorPro enrichment + Hazel CRM) |
+The pipeline ingests raw AdvizorPro export data, applies an ICP-aligned scoring model, cross-references the Hazel CRM to filter out firms already in pipeline, enriches net-new leads via the AdvizorPro API, and generates personalized cold emails tailored to each firm's tech stack and deal type. The output is a rank-ordered prospect list and five copy-paste-ready emails, segmented by consolidation vs. wedge pitch angle, ready for sequencing Monday morning.
 
 ---
 
-## Setup
+## Results
 
-### 1. Install dependencies
+### Data Cleaning
+150 records in → **139 records retained** after removing 11 firm_crd duplicates. 9 records knocked out before scoring: 7 missing email, 1 invalid firm_crd (junk row, CRD = 0), 1 zero advisors. Additionally flagged: 1 AUM in string format (`$520M`, normalized), 1 negative AUM (treated as null), 7 states as full names (normalized to 2-letter codes), 1 lowercase state code.
 
-```bash
-pip install pandas numpy requests tenacity anthropic flask jupyter
-```
+### Scoring
+130 records eligible for scoring after knockouts. The model runs on CSV data first, then re-scores after enrichment — scores shift materially once tech stack and hiring signals are known.
 
-### 2. Start the mock server
+### CRM + Enrichment
+Of the top 30 scored prospects checked against the CRM: **3 existing prospects** found (already being worked — skipped), **1 existing customer** found (skipped entirely), **26 net-new leads** passed to enrichment. Enrichment success rate: **26/26 (100%)**, zero failures.
 
-```bash
-python 'mock_server (1).py'
-```
+### Top 5 — Monday Outbound Batch
 
-Confirm it's live: `GET http://localhost:5001/health`
-
-### 3. Set your Anthropic API key
-
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-```
-
-### 4. Run the notebook
-
-```bash
-jupyter nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=300 hazel_pipeline.ipynb
-```
-
-Or open interactively:
-
-```bash
-jupyter notebook hazel_pipeline.ipynb
-```
-
-> **Note:** M3 takes ~3 minutes due to rate limiting (18 enrichment calls/min, 28 CRM search calls/min). This is intentional — the rate limiter sleeps automatically to stay within API limits.
-
----
-
-## Pipeline Results (as executed)
-
-### M1 — Data Quality Found
-- 13 duplicate rows removed (firm_crd duplicates: 178234, 203891, 198234, 312456, 334012)
-- 7 records with missing email (flagged, knocked out before scoring)
-- 1 AUM with string format (`$520M` → normalized to 520.0M)
-- 1 negative AUM (flagged as anomaly)
-- 6 states as full names (`California`, `Texas`, etc. → normalized to 2-letter codes)
-- 2 invalid/zero firm_crd records (A132, A150 — test/junk rows)
-
-### M2 — Scoring Model
-100-point model across 6 dimensions:
-
-| Dimension | Weight | Signal |
-|-----------|--------|--------|
-| Revenue Potential | 25 pts | Seat count × ACV tier ($125 fee-only, $50 others) |
-| Fee Model | 20 pts | fee_only=20, fee_based=12, commission=4 |
-| AI Competitor Signal | 20 pts | Jump/Zocks/Holistiplan = proven AI buyer |
-| Growth & Hiring | 15 pts | Growing AUM trend + active job postings |
-| Compliance Status | 10 pts | clean=10, minor_disclosure=4, pending=knockout |
-| Reachability | 10 pts | Valid email + LinkedIn followers + conference appearances |
-
-**Knockout rules:** no email, invalid CRD, zero advisors, >20 advisors (enterprise), pending compliance.
-
-### M3 — CRM + Enrichment
-- **26 net-new leads** identified
-- **3 existing prospects** found in CRM (skipped — already being worked)
-- **1 existing customer** found (skipped entirely)
-- **0 enrichment failures** (26/26 successful)
-- Rate limiter triggered twice — slept automatically, no 429s hit
-
-### M4 — Top 5 Emails Generated
-
-| Rank | Firm | Advisor | Score | Deal Type |
-|------|------|---------|-------|-----------|
-| 1 | Empire State Advisors | Rodney Bhatt | 83/100 | consolidation_deal |
-| 2 | Grandview Advisory | Amy Richardson | 76/100 | consolidation_deal |
-| 3 | Lake Michigan Wealth | Ralph Schneider | 67/100 | wedge_deal |
-| 4 | Great Lakes Wealth | Clarence Muller | 66/100 | consolidation_deal |
-| 5 | Hudson Valley Wealth | Benjamin Kozlov | 66/100 | wedge_deal |
+| # | Firm | Score | Deal Type | Rationale |
+|---|------|-------|-----------|-----------|
+| 1 | Empire State Advisors | **83/100** | Consolidation | Fee-only, 7 advisors, $420M AUM. Using Holistiplan + Zocks separately. Hiring an advisor — stack about to get stretched. |
+| 2 | Grandview Advisory | **76/100** | Consolidation | Fee-only, 6 advisors, $295M AUM. Running Zocks alongside YCharts and Morningstar — fragmented, paying for overlap. |
+| 3 | Lake Michigan Wealth | **67/100** | Wedge | Fee-based, 5 advisors, $245M AUM. Actively hiring. No AI platform yet — time savings angle, admin AI first. |
+| 4 | Great Lakes Wealth | **66/100** | Consolidation | Fee-only, 5 advisors, $275M AUM. Running Holistiplan + Redtail — consolidation pitch maps directly to workflow. |
+| 5 | Hudson Valley Wealth | **66/100** | Wedge | Fee-based, 6 advisors, $315M AUM. Using Zocks but no unified platform. Solid reachability signals. |
 
 ---
 
 ## Key Design Decisions
 
-**CRM before enrichment** — The enrichment API is rate-limited to 20/min. Checking CRM first avoids wasting calls on firms already in the pipeline.
+**CRM before enrichment.** The enrichment API allows 20 calls per minute. Running CRM checks first removed 4 firms from the enrichment queue — saving calls and keeping the pipeline within rate limits without needing to sleep unnecessarily. In a production pipeline touching hundreds of records, this sequencing is the difference between a 10-minute run and a 90-minute one.
 
-**Scoring from CSV, re-scoring after enrichment** — M2 uses `firm_type` as a fee model proxy (RIA → fee_only). M3 overrides with real enrichment values. Scores shift meaningfully — Empire State jumped from 48 to 83 once enrichment confirmed Holistiplan + Zocks usage.
+**Two-tier scoring.** The pipeline scores twice: once from CSV data, once after enrichment. This matters because CSV data alone can't reveal tech stack or hiring signals — the two dimensions that move scores most. Empire State Advisors scored 47.7 from CSV data (fee-only RIA, 7 advisors, good reachability) and jumped to 83 after enrichment confirmed Holistiplan + Zocks usage and an active advisor hire. Scoring once would have ranked them 3rd and potentially left them off the email batch.
 
-**`tenacity` for 500 retries, manual sleep for 429s** — The mock server returns `retry_after_seconds` in 429 responses. The pipeline respects this explicitly rather than guessing a sleep duration.
+**Deal type drives the pitch, not just the score.** Every prospect is tagged `consolidation_deal` or `wedge_deal` based on whether enrichment confirms active AI tool usage. That tag directly controls the email prompt angle: consolidation emails name the specific tools by name and lead with cost and context consolidation; wedge emails lead with hours-per-week time savings and position tax planning as a later upsell. A generic email to either firm would underperform both.
 
-**Enterprise watch list** — Firms with 15–20 advisors are flagged separately and excluded from the Monday outbound batch. They need an AE-led motion, not a cold sequence.
+**Tenacity for 500s, explicit sleep for 429s.** The enrichment API returns ~5% 500 errors due to upstream flakiness — these are transient and retry-safe, so `tenacity` exponential backoff handles them automatically. Rate limit 429 responses, however, include a `retry_after_seconds` field that reflects actual server-side state. Guessing a sleep duration there risks either hammering the API again too soon or wasting time. The pipeline reads and respects the field directly.
+
+**Enterprise firms sit out this batch.** Firms with 15–20 advisors have strong scores but need an AE-led motion — procurement, multi-stakeholder demos, longer cycles. Including them in a cold email sequence wastes good pipeline on the wrong motion. They're flagged separately in the output for AE handoff, not discarded.
+
+---
+
+## Scoring Model
+
+Hazel's ICP is a fee-only RIA already paying for point-solution AI tools who hasn't consolidated onto a single platform. Fee model weight is high because fee-only advisors sell on advice quality — Hazel is their revenue justification tool, not a cost center. They bill at the $125/seat tier vs. $50 for Admin AI-only, which roughly 2.5x's the ACV for the same seat count.
+
+| Dimension | Weight | Signal |
+|-----------|--------|--------|
+| Revenue Potential | 25 pts | Seat count × ACV tier. Sweet spot: 3–15 advisors. Fee-only = $125/seat, others = $50/seat. |
+| Fee Model | 20 pts | fee_only = 20, fee_based = 12, commission_hybrid = 4 |
+| AI Competitor Signal | 20 pts | Jump, Zocks, or Holistiplan in tech stack = proven AI buyer, consolidation pitch |
+| Growth & Hiring | 15 pts | Growing AUM trend + active job postings = budget signal. Ops role posting = direct displacement. |
+| Compliance Status | 10 pts | clean = 10, minor_disclosure = 4, pending_review = knockout |
+| Reachability | 10 pts | Valid email = 6 pts. LinkedIn followers + conference appearances = up to 4 pts. |
+
+---
+
+## Setup
+
+```bash
+pip install pandas numpy requests tenacity anthropic flask jupyter
+```
+
+Start the mock API server (AdvizorPro enrichment + Hazel CRM):
+```bash
+python mock_server.py
+```
+
+Set your Anthropic API key and run the notebook:
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 hazel_pipeline.ipynb
+```
+
+M3 takes approximately 3 minutes — the rate limiter sleeps between batches to stay within the 20 enrichment calls/minute and 28 CRM search calls/minute limits. This is expected behavior.
+
+---
+
+## What's Next
+
+- **HubSpot sync.** Write net-new leads directly to HubSpot via API on pipeline completion — `status=prospect`, `stage=new_lead`, source tagged by CRM owner. Eliminates the manual handoff step between this pipeline and the sequencing tool.
+- **Scheduled enrichment refresh.** Run enrichment on the full scored list weekly via cron. Tech stacks change, hiring signals appear and disappear — a prospect who scored 48 last month may be a 75 today because they posted a new role or added a competitor tool.
+- **Email angle A/B tracking.** Tag each sent email with its deal type and pitch angle, then pull reply rate data back by tag after 2 weeks. Enough volume to know empirically whether the consolidation angle outperforms the wedge angle for fee-only firms — and to adjust the scoring weights accordingly.
+- **Sequence trigger automation.** Connect pipeline output directly to Apollo or Outreach via API. Firms that clear all knockout rules and score above a threshold get enrolled in the appropriate sequence automatically, without a rep touching a spreadsheet.
