@@ -86,9 +86,18 @@ M3 takes approximately 3 minutes — the rate limiter sleeps between batches to 
 
 ---
 
+## What I'd improve?
+
 ## What's Next
 
-- **HubSpot sync.** Write net-new leads directly to HubSpot via API on pipeline completion — `status=prospect`, `stage=new_lead`, source tagged by CRM owner. Eliminates the manual handoff step between this pipeline and the sequencing tool.
-- **Scheduled enrichment refresh.** Run enrichment on the full scored list weekly via cron. Tech stacks change, hiring signals appear and disappear — a prospect who scored 48 last month may be a 75 today because they posted a new role or added a competitor tool.
-- **Email angle A/B tracking.** Tag each sent email with its deal type and pitch angle, then pull reply rate data back by tag after 2 weeks. Enough volume to know empirically whether the consolidation angle outperforms the wedge angle for fee-only firms — and to adjust the scoring weights accordingly.
-- **Sequence trigger automation.** Connect pipeline output directly to Apollo or Outreach via API. Firms that clear all knockout rules and score above a threshold get enrolled in the appropriate sequence automatically, without a rep touching a spreadsheet.
+**1. Add a CRM write step for new leads.**
+Right now the pipeline identifies net-new leads but doesn't write them back to CRM. In production, I'd batch-write the top 20 with `status=prospect, stage=new_lead` before handing the list to the sales team. This prevents double-booking if two reps are working the same territory.
+
+**2. Scoring improvement via closed-won data.**
+The current weights (Revenue 25, Fee Model 20, AI Competitor 20, etc.) are directionally correct but unvalidated. With access to Hazel's historical closed-won deals, I'd run a logistic regression or gradient boost against `closed_won` as the label to find empirical weights. Even 20–30 historical deals would meaningfully improve precision on the AI competitor and hiring signal dimensions.
+
+**3. Enterprise routing.**
+Right now enterprise firms get flagged and emailed but it's still a manual step for the AE to pick them up. The cleaner version connects the `manual_send` flag directly to a separate Outreach sequence — longer spacing between touches, multi-stakeholder targeting, and the AE as sender rather than a generic GTM alias. Even 2–3 enterprise firms converting per quarter at $30K+ ARR changes the revenue math significantly.
+
+**4. Multi-channel outreach.**
+Email alone undersells the pipeline. The next layer is email + LinkedIn profile visit + LinkedIn post engagement running in parallel — three soft touches that make the cold email feel less cold when it lands.
