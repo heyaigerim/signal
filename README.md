@@ -46,7 +46,7 @@ Of the top 30 scored prospects checked against the CRM: **3 existing prospects**
 
 **Tenacity for 500s, explicit sleep for 429s.** The enrichment API returns ~5% 500 errors due to upstream flakiness — these are transient and retry-safe, so `tenacity` exponential backoff handles them automatically. Rate limit 429 responses, however, include a `retry_after_seconds` field that reflects actual server-side state. Guessing a sleep duration there risks either hammering the API again too soon or wasting time. The pipeline reads and respects the field directly.
 
-**Enterprise firms sit out this batch.** Firms with 15–20 advisors have strong scores but need an AE-led motion — procurement, multi-stakeholder demos, longer cycles. Including them in a cold email sequence wastes good pipeline on the wrong motion. They're flagged separately in the output for AE handoff, not discarded.
+**Enterprise firms stay in — but get routed differently.** Firms with 20+ advisors aren't knocked out of the pipeline. If a 25-advisor firm replies to a cold email, that reply is a stronger signal than almost anything else in this dataset. So they stay in scoring, they get an email, but it's flagged `manual_send` — meaning an AE reviews before it goes out rather than auto-enrolling it in a sequence. The pitch angle shifts too: instead of a 15-minute call, the CTA suggests getting the right people in a room for 30 minutes. Enterprise firms that don't rank in the top 5 are surfaced in a separate `[ENTERPRISE]`-labelled table for AE handoff.
 
 ---
 
