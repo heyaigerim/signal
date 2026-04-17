@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hazel GTM Pipeline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(ellipse at 25% 35%, rgba(210, 160, 110, 0.55) 0%, transparent 45%),
+        radial-gradient(ellipse at 72% 62%, rgba(200, 148, 100, 0.40) 0%, transparent 40%),
+        radial-gradient(ellipse at 55% 20%, rgba(180, 155, 210, 0.35) 0%, transparent 40%),
+        linear-gradient(145deg, #6a6daa 0%, #8880be 35%, #9985c2 60%, #8878b5 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #111827;
+      font-family: 'Inter', sans-serif;
+      padding: 0 24px 80px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ── Wordmark nav ───────────────────────────── */
+    .nav {
+      padding: 24px 0 0;
+      margin-bottom: 48px;
+    }
+
+    .wordmark {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    /* ── Header ────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+
+    .header-title {
+      font-size: 42px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ── Input stat ────────────────────────────── */
+    .input-stat {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .input-bubble {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px;
+      color: #6b7280;
+      backdrop-filter: blur(8px);
+    }
+
+    .input-bubble strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    /* ── Stage row ─────────────────────────────── */
+    .stage {
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 210px 1fr 210px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Left — label */
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stage-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .stage-desc {
+      font-size: 12.5px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    /* Center — funnel bar */
+    .bar-wrap {
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
+      background: #f3f4f6;
+      border-radius: 6px;
+      height: 36px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+    }
+
+    .bar-count {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .bar-meta {
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+
+    /* Right — tech stack */
+    .stage-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* ── Connector ─────────────────────────────── */
+    .connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0;
+      gap: 2px;
+    }
+
+    .connector-line {
+      width: 2px;
+      height: 18px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .connector-label {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 3px 14px;
+    }
+
+    /* ── Footer ────────────────────────────────── */
+    .footer {
+      margin-top: 48px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      padding: 28px 32px;
+      text-align: center;
+    }
+
+    .footer-headline {
+      font-size: 15px;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .footer-headline strong {
+      color: #111827;
+    }
+
+    .stat-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      color: #6b7280;
+    }
+
+    .stat-pill span {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    /* ── Color themes per stage ────────────────── */
+    /* M1 blue */
+    .badge-m1  { background: #eff6ff; color: #1d4ed8; }
+    .bar-m1    { background: #3b82f6; }
+    .pill-m1   { background: #eff6ff; color: #1d4ed8; }
+
+    /* M2 purple */
+    .badge-m2  { background: #f5f3ff; color: #6d28d9; }
+    .bar-m2    { background: #8b5cf6; }
+    .pill-m2   { background: #f5f3ff; color: #6d28d9; }
+
+    /* M3 teal */
+    .badge-m3  { background: #f0fdfa; color: #0f766e; }
+    .bar-m3    { background: #14b8a6; }
+    .pill-m3   { background: #f0fdfa; color: #0f766e; }
+
+    /* M4 amber */
+    .badge-m4  { background: #fffbeb; color: #b45309; }
+    .bar-m4    { background: #f59e0b; }
+    .pill-m4   { background: #fffbeb; color: #b45309; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Wordmark -->
+  <nav class="nav">
+    <span class="wordmark">hazel</span>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-eyebrow">Aigerim Kurmanbekova · April 2026</div>
+    <h1 class="header-title">Hazel GTM Pipeline</h1>
+  </header>
+
+  <!-- Input -->
+  <div class="input-stat">
+    <div class="input-bubble"><strong>150</strong> raw advisor records · AdvizorPro export</div>
+  </div>
+
+  <!-- M1 -->
+  <div class="stage">
+    <div class="stage-label">
+      <div class="stage-badge badge-m1">M1</div>
+      <div class="stage-name">Data Cleaning</div>
+      <div class="stage-desc">Dedup, normalize AUM, validate emails and CRDs, flag data quality issues</div>
+    </div>
+    <div class="stage-center">
+      <div class="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill bar-m1" style="width:95%">
+            <span class="bar-count">139 records retained</span>
+          </div>
+        </div>
+      </div>
+      <div class="bar-meta">11 firm_crd duplicates removed &nbsp;·&nbsp; AUM normalized &nbsp;·&nbsp; states standardized</div>
+    </div>
+    <div class="stage-stack">
+      <span class="pill pill-m1">pandas</span>
+      <span class="pill pill-m1">numpy</span>
+      <span class="pill pill-m1">regex</span>
+    </div>
+  </div>
+
+  <!-- Connector M1 → M2 -->
+  <div class="connector">
+    <div class="connector-line"></div>
+    <div class="connector-label">9 knocked out &nbsp;·&nbsp; 7 missing email, 1 invalid CRD, 1 zero advisors</div>
+    <div class="connector-line"></div>
+  </div>
+
+  <!-- M2 -->
+  <div class="stage">
+    <div class="stage-label">
+      <div class="stage-badge badge-m2">M2</div>
+      <div class="stage-name">Scoring Model</div>
+      <div class="stage-desc">ICP-aligned 100pt score from CSV signals. Ranks prospects for CRM check.</div>
+    </div>
+    <div class="stage-center">
+      <div class="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill bar-m2" style="width:85%">
+            <span class="bar-count">130 scored</span>
+          </div>
+        </div>
+      </div>
+      <div class="bar-meta">Revenue potential · fee model · compliance · reachability &nbsp;·&nbsp; top 30 passed to M3</div>
+    </div>
+    <div class="stage-stack">
+      <span class="pill pill-m2">pandas</span>
+      <span class="pill pill-m2">scoring model</span>
+      <span class="pill pill-m2">knockout rules</span>
+    </div>
+  </div>
+
+  <!-- Connector M2 → M3 -->
+  <div class="connector">
+    <div class="connector-line"></div>
+    <div class="connector-label">top 30 checked against CRM &nbsp;·&nbsp; 3 existing prospects, 1 customer skipped</div>
+    <div class="connector-line"></div>
+  </div>
+
+  <!-- M3 -->
+  <div class="stage">
+    <div class="stage-label">
+      <div class="stage-badge badge-m3">M3</div>
+      <div class="stage-name">Enrichment + CRM</div>
+      <div class="stage-desc">CRM check first, then enrich net-new only. Re-score with tech stack and hiring signals.</div>
+    </div>
+    <div class="stage-center">
+      <div class="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill bar-m3" style="width:55%">
+            <span class="bar-count">26 net-new</span>
+          </div>
+        </div>
+      </div>
+      <div class="bar-meta">26/26 enriched (100%) &nbsp;·&nbsp; 2-tier rescore &nbsp;·&nbsp; deal type tagged: consolidation or wedge</div>
+    </div>
+    <div class="stage-stack">
+      <span class="pill pill-m3">requests</span>
+      <span class="pill pill-m3">tenacity</span>
+      <span class="pill pill-m3">AdvizorPro API</span>
+      <span class="pill pill-m3">Hazel CRM API</span>
+    </div>
+  </div>
+
+  <!-- Connector M3 → M4 -->
+  <div class="connector">
+    <div class="connector-line"></div>
+    <div class="connector-label">top 5 by post-enrichment score &nbsp;·&nbsp; segmented by deal type</div>
+    <div class="connector-line"></div>
+  </div>
+
+  <!-- M4 -->
+  <div class="stage">
+    <div class="stage-label">
+      <div class="stage-badge badge-m4">M4</div>
+      <div class="stage-name">Email Generation</div>
+      <div class="stage-desc">Personalized cold emails via Claude. Drafted based on signals like deal type and tech stack.</div>
+    </div>
+    <div class="stage-center">
+      <div class="bar-wrap">
+        <div class="bar-track">
+          <div class="bar-fill bar-m4" style="width:30%">
+            <span class="bar-count">5 ready-to-send emails</span>
+          </div>
+        </div>
+      </div>
+      <div class="bar-meta">Consolidation → names specific AI tools &nbsp;·&nbsp; Wedge → time savings + tax planning upsell</div>
+    </div>
+    <div class="stage-stack">
+      <span class="pill pill-m4">Anthropic API</span>
+      <span class="pill pill-m4">claude-sonnet-4-6</span>
+      <span class="pill pill-m4">prompt engineering</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-headline">
+      <strong>5 copy-paste-ready emails</strong>
+    </div>
+    <div class="stat-pills">
+      <div class="stat-pill"><span>83/100</span> top score — Empire State Advisors</div>
+      <div class="stat-pill"><span>26</span> net-new leads identified</div>
+      <div class="stat-pill"><span>100%</span> enrichment success rate</div>
+    </div>
+  </div>
+
+  <!-- ICP Scoring Model -->
+  <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#ffffff;margin:48px 0 8px;">ICP Scoring Model</h2>
+  <p style="font-size:14px;color:rgba(255,255,255,0.75);margin-bottom:24px;line-height:1.6;max-width:680px;">Hazel's ideal customer is a fee-only RIA already paying for point-solution AI tools who hasn't consolidated onto a single platform. The model ranks by likelihood to close quickly at the highest ACV — not just AUM size.</p>
+
+  <!-- Scoring table card -->
+  <div style="background:rgba(255,255,255,0.95);border:1px solid rgba(255,255,255,0.3);border-radius:16px;backdrop-filter:blur(8px);overflow:hidden;">
+
+    <!-- Row: Revenue Potential -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">Revenue Potential</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">Seat count × ACV tier. Fee-only = $125/seat, fee-based = $50/seat. Sweet spot: 3–15 advisors.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">25 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#3b82f6;height:6px;border-radius:3px;width:100%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Row: Fee Model -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">Fee Model</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">fee_only = 20pts. Fee-based = 12pts. Commission-hybrid = 4pts. Fee-only advisors sell on advice quality — Hazel is their revenue justification tool.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">20 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#8b5cf6;height:6px;border-radius:3px;width:80%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Row: AI Competitor Signal -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">AI Competitor Signal</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">Jump, Zocks, or Holistiplan in tech stack = proven AI buyer. Consolidation pitch, not education.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">20 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#14b8a6;height:6px;border-radius:3px;width:80%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Row: Growth & Hiring -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">Growth &amp; Hiring</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">Growing AUM trend + active job postings = budget signal. Ops role posting = direct displacement pitch.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">15 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#f59e0b;height:6px;border-radius:3px;width:60%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Row: Compliance Status -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#ffffff;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">Compliance Status</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">clean = 10pts. minor_disclosure = 4pts. pending_review = knockout before scoring.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">10 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#3b82f6;height:6px;border-radius:3px;width:40%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Row: Reachability -->
+    <div style="display:flex;align-items:center;padding:14px 20px;background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+      <div style="font-size:14px;font-weight:600;color:#111827;min-width:180px;">Reachability</div>
+      <div style="font-size:13px;color:#6b7280;flex:1;padding:0 24px;line-height:1.5;">Valid email = 6pts base. LinkedIn followers + conference appearances = up to 4pts more.</div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+        <span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;">10 pts</span>
+        <div style="background:#f3f4f6;height:6px;border-radius:3px;width:100px;"><div style="background:#8b5cf6;height:6px;border-radius:3px;width:40%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Knockout rules -->
+    <div style="border-top:1px solid #f3f4f6;padding:16px 20px;">
+      <div style="font-size:13px;font-weight:700;color:#111827;margin-bottom:10px;">Knockout Rules</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:11px;padding:4px 10px;border-radius:6px;">No valid email</span>
+        <span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:11px;padding:4px 10px;border-radius:6px;">Invalid firm CRD</span>
+        <span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:11px;padding:4px 10px;border-radius:6px;">Zero advisors</span>
+        <span style="background:#fef2f2;color:#991b1b;border:1px solid #fecaca;font-size:11px;padding:4px 10px;border-radius:6px;">Pending compliance review</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 5 prospects card -->
+  <div style="background:rgba(255,255,255,0.95);border:1px solid rgba(255,255,255,0.3);border-radius:16px;backdrop-filter:blur(8px);overflow:hidden;margin-top:16px;">
+    <div style="padding:20px 20px 14px;">
+      <div style="font-size:16px;font-weight:700;color:#111827;">Top 5 Post-Enrichment</div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+          <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:0.06em;text-transform:uppercase;">#</th>
+          <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:0.06em;text-transform:uppercase;">Firm</th>
+          <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:0.06em;text-transform:uppercase;">Score</th>
+          <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:0.06em;text-transform:uppercase;">Deal Type</th>
+          <th style="text-align:left;padding:8px 16px;font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:0.06em;text-transform:uppercase;">Why Selected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ffffff;border-bottom:1px solid #f3f4f6;">
+          <td style="padding:12px 16px;font-weight:600;color:#9ca3af;">1</td>
+          <td style="padding:12px 16px;font-weight:600;color:#111827;">Empire State Advisors</td>
+          <td style="padding:12px 16px;font-weight:700;color:#111827;">83/100</td>
+          <td style="padding:12px 16px;"><span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;">Consolidation</span></td>
+          <td style="padding:12px 16px;color:#6b7280;">Fee-only, 7 advisors. Holistiplan + Zocks confirmed. Hiring.</td>
+        </tr>
+        <tr style="background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+          <td style="padding:12px 16px;font-weight:600;color:#9ca3af;">2</td>
+          <td style="padding:12px 16px;font-weight:600;color:#111827;">Grandview Advisory</td>
+          <td style="padding:12px 16px;font-weight:700;color:#111827;">76/100</td>
+          <td style="padding:12px 16px;"><span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;">Consolidation</span></td>
+          <td style="padding:12px 16px;color:#6b7280;">Fee-only, 6 advisors. Running Zocks. Fragmented stack.</td>
+        </tr>
+        <tr style="background:#ffffff;border-bottom:1px solid #f3f4f6;">
+          <td style="padding:12px 16px;font-weight:600;color:#9ca3af;">3</td>
+          <td style="padding:12px 16px;font-weight:600;color:#111827;">Lake Michigan Wealth</td>
+          <td style="padding:12px 16px;font-weight:700;color:#111827;">67/100</td>
+          <td style="padding:12px 16px;"><span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;">Wedge</span></td>
+          <td style="padding:12px 16px;color:#6b7280;">Fee-based, 5 advisors. Actively hiring. No AI platform yet.</td>
+        </tr>
+        <tr style="background:#f9fafb;border-bottom:1px solid #f3f4f6;">
+          <td style="padding:12px 16px;font-weight:600;color:#9ca3af;">4</td>
+          <td style="padding:12px 16px;font-weight:600;color:#111827;">Great Lakes Wealth</td>
+          <td style="padding:12px 16px;font-weight:700;color:#111827;">66/100</td>
+          <td style="padding:12px 16px;"><span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;">Consolidation</span></td>
+          <td style="padding:12px 16px;color:#6b7280;">Fee-only, 5 advisors. Holistiplan confirmed.</td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td style="padding:12px 16px;font-weight:600;color:#9ca3af;">5</td>
+          <td style="padding:12px 16px;font-weight:600;color:#111827;">Hudson Valley Wealth</td>
+          <td style="padding:12px 16px;font-weight:700;color:#111827;">66/100</td>
+          <td style="padding:12px 16px;"><span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;">Wedge</span></td>
+          <td style="padding:12px 16px;color:#6b7280;">Fee-based, 6 advisors. Using Zocks. 16.8% AUM growth.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Monday's Outbound Batch -->
+  <h2 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#ffffff;margin:48px 0 24px;text-align:center;">Monday's Outbound Batch</h2>
+
+  <div style="display:flex;flex-direction:column;gap:12px;">
+
+    <!-- Card 1: Empire State Advisors -->
+    <div class="ecard" id="ecard-1">
+      <div class="ecard-header" onclick="toggleCard('ecard-1')">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;flex-shrink:0;">#1</div>
+          <div style="min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:#111827;">Empire State Advisors</div>
+            <div style="font-size:12px;color:#9ca3af;">Rodney Bhatt</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">83/100</span>
+          <span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;">Consolidation</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="ecard-body">
+        <div style="margin-bottom:14px;">
+          <span style="background:#f3f4f6;color:#6b7280;font-size:12px;padding:5px 12px;border-radius:6px;display:inline-block;"><strong style="color:#374151;">Subject:</strong> Replacing Holistiplan and Zocks with one platform at Empire State</span>
+        </div>
+        <div class="email-text">Rodney,
+
+With $420M under management, a team of seven advisors, and a hiring push underway, Empire State Advisors is clearly in a growth phase — and your tech stack reflects a firm that has been thoughtful about adding capability over time. Holistiplan for tax planning, Zocks for meeting notes, Riskalyze for risk analysis, MoneyGuide for planning — each tool does its job, but you're also managing multiple vendor relationships, multiple logins, and multiple subscription costs to cover workflows that are increasingly expected to work together.
+
+Hazel AI consolidates what Holistiplan and Zocks do separately into a single platform — meeting notes, tax planning intelligence, client inbox AI, and portfolio analysis, all in one place. The tax planning side reads actual 1040s, paystubs, and brokerage statements directly, so it's not a generic output — it's analysis built on each client's real numbers. Hazel was built by the team behind Altruist, the third-largest RIA custodian, so it was designed with fee-only firms specifically in mind. For a team your size, the consolidation alone likely offsets what you're currently paying across fragmented tools, and your advisors are working from one system instead of toggling between three.
+
+If the timing is right with the new hire coming on board, getting them onto one unified platform from day one is a cleaner way to onboard than inheriting a multi-tool workflow. There's a free 14-day trial with no credit card required if you want the team to test it before committing to anything.
+
+Worth a 15-minute call this week?</div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="copy-btn" onclick="copyEmail(this, 'Replacing Holistiplan and Zocks with one platform at Empire State', `Rodney,\n\nWith $420M under management, a team of seven advisors, and a hiring push underway, Empire State Advisors is clearly in a growth phase — and your tech stack reflects a firm that has been thoughtful about adding capability over time. Holistiplan for tax planning, Zocks for meeting notes, Riskalyze for risk analysis, MoneyGuide for planning — each tool does its job, but you're also managing multiple vendor relationships, multiple logins, and multiple subscription costs to cover workflows that are increasingly expected to work together.\n\nHazel AI consolidates what Holistiplan and Zocks do separately into a single platform — meeting notes, tax planning intelligence, client inbox AI, and portfolio analysis, all in one place. The tax planning side reads actual 1040s, paystubs, and brokerage statements directly, so it's not a generic output — it's analysis built on each client's real numbers. Hazel was built by the team behind Altruist, the third-largest RIA custodian, so it was designed with fee-only firms specifically in mind. For a team your size, the consolidation alone likely offsets what you're currently paying across fragmented tools, and your advisors are working from one system instead of toggling between three.\n\nIf the timing is right with the new hire coming on board, getting them onto one unified platform from day one is a cleaner way to onboard than inheriting a multi-tool workflow. There's a free 14-day trial with no credit card required if you want the team to test it before committing to anything.\n\nWorth a 15-minute call this week?`)">Copy email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Grandview Advisory -->
+    <div class="ecard" id="ecard-2">
+      <div class="ecard-header" onclick="toggleCard('ecard-2')">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;flex-shrink:0;">#2</div>
+          <div style="min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:#111827;">Grandview Advisory</div>
+            <div style="font-size:12px;color:#9ca3af;">Amy Richardson</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">76/100</span>
+          <span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;">Consolidation</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="ecard-body">
+        <div style="margin-bottom:14px;">
+          <span style="background:#f3f4f6;color:#6b7280;font-size:12px;padding:5px 12px;border-radius:6px;display:inline-block;"><strong style="color:#374151;">Subject:</strong> Replacing Zocks with one platform that also does tax planning</span>
+        </div>
+        <div class="email-text">Amy,
+
+Grandview Advisory is already using Zocks for meeting notes, which means you've made the call that AI has a place in your workflow. With six advisors and $295M under management, the question worth asking now is whether running separate tools for separate jobs is still the right setup — or whether it's quietly adding cost and friction.
+
+Hazel replaces Zocks on one platform and adds what Zocks doesn't do: tax planning intelligence that reads actual 1040s, paystubs, and client statements — not a generic calculator — plus client inbox AI and portfolio analysis. Zocks handles meeting notes well, but that's all it does. Holistiplan only does tax planning. Hazel covers both, plus more, in a single subscription. For a fee-only firm like yours, the ability to show clients real tax planning work — pulled from their actual documents — is a meaningful differentiator, and it shouldn't require a separate tool and a separate login to get there.
+
+The team behind Hazel also built Altruist, now the third-largest RIA custodian, so this isn't a general-purpose AI product retrofitted for advisors — it was built specifically for firms like Grandview. There's a free 14-day trial, no credit card required, so the evaluation doesn't cost you anything but time.
+
+Worth a 15-minute call this week?</div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="copy-btn" onclick="copyEmail(this, 'Replacing Zocks with one platform that also does tax planning', `Amy,\n\nGrandview Advisory is already using Zocks for meeting notes, which means you've made the call that AI has a place in your workflow. With six advisors and $295M under management, the question worth asking now is whether running separate tools for separate jobs is still the right setup — or whether it's quietly adding cost and friction.\n\nHazel replaces Zocks on one platform and adds what Zocks doesn't do: tax planning intelligence that reads actual 1040s, paystubs, and client statements — not a generic calculator — plus client inbox AI and portfolio analysis. Zocks handles meeting notes well, but that's all it does. Holistiplan only does tax planning. Hazel covers both, plus more, in a single subscription. For a fee-only firm like yours, the ability to show clients real tax planning work — pulled from their actual documents — is a meaningful differentiator, and it shouldn't require a separate tool and a separate login to get there.\n\nThe team behind Hazel also built Altruist, now the third-largest RIA custodian, so this isn't a general-purpose AI product retrofitted for advisors — it was built specifically for firms like Grandview. There's a free 14-day trial, no credit card required, so the evaluation doesn't cost you anything but time.\n\nWorth a 15-minute call this week?`)">Copy email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Lake Michigan Wealth -->
+    <div class="ecard" id="ecard-3">
+      <div class="ecard-header" onclick="toggleCard('ecard-3')">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;flex-shrink:0;">#3</div>
+          <div style="min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:#111827;">Lake Michigan Wealth</div>
+            <div style="font-size:12px;color:#9ca3af;">Ralph Schneider</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">67/100</span>
+          <span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;">Wedge</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="ecard-body">
+        <div style="margin-bottom:14px;">
+          <span style="background:#f3f4f6;color:#6b7280;font-size:12px;padding:5px 12px;border-radius:6px;display:inline-block;"><strong style="color:#374151;">Subject:</strong> Saving your growing team time as you scale past $245M</span>
+        </div>
+        <div class="email-text">Ralph,
+
+Lake Michigan Wealth has grown nearly 8% year over year and you're actively hiring — which usually means your existing advisors are already stretched thin before the new person even starts. That's a tough spot to be in when you're trying to maintain service quality across a client base that's growing right alongside the AUM.
+
+Hazel AI is an all-in-one platform that cuts 5 or more hours per advisor per week on meeting notes, client inbox management, and prep work — the administrative load that quietly eats into the time your team should be spending on actual advisory work. It's built by the team behind Altruist, so it's designed specifically for the way RIA practices operate, not retrofitted from some generic productivity tool. You already have Holistiplan handling tax planning, and Hazel isn't here to replace that on day one — most firms start with the meeting notes and inbox AI, get time back immediately, and then expand into Hazel's tax planning tools when they're ready to consolidate further.
+
+There's a free 14-day trial with no credit card required, so your team can get a real feel for it before any decision gets made.
+
+Worth a 15-minute call this week?</div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="copy-btn" onclick="copyEmail(this, 'Saving your growing team time as you scale past $245M', `Ralph,\n\nLake Michigan Wealth has grown nearly 8% year over year and you're actively hiring — which usually means your existing advisors are already stretched thin before the new person even starts. That's a tough spot to be in when you're trying to maintain service quality across a client base that's growing right alongside the AUM.\n\nHazel AI is an all-in-one platform that cuts 5 or more hours per advisor per week on meeting notes, client inbox management, and prep work — the administrative load that quietly eats into the time your team should be spending on actual advisory work. It's built by the team behind Altruist, so it's designed specifically for the way RIA practices operate, not retrofitted from some generic productivity tool. You already have Holistiplan handling tax planning, and Hazel isn't here to replace that on day one — most firms start with the meeting notes and inbox AI, get time back immediately, and then expand into Hazel's tax planning tools when they're ready to consolidate further.\n\nThere's a free 14-day trial with no credit card required, so your team can get a real feel for it before any decision gets made.\n\nWorth a 15-minute call this week?`)">Copy email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Great Lakes Wealth -->
+    <div class="ecard" id="ecard-4">
+      <div class="ecard-header" onclick="toggleCard('ecard-4')">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;flex-shrink:0;">#4</div>
+          <div style="min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:#111827;">Great Lakes Wealth</div>
+            <div style="font-size:12px;color:#9ca3af;">Clarence Muller</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">66/100</span>
+          <span style="background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;">Consolidation</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="ecard-body">
+        <div style="margin-bottom:14px;">
+          <span style="background:#f3f4f6;color:#6b7280;font-size:12px;padding:5px 12px;border-radius:6px;display:inline-block;"><strong style="color:#374151;">Subject:</strong> Replacing Holistiplan and your meeting notes tool with one platform</span>
+        </div>
+        <div class="email-text">Clarence,
+
+Great Lakes Wealth is already running Holistiplan alongside Redtail, which means you've built a functional stack — but you're also paying for point solutions that don't talk to each other particularly well. At five advisors and $275M, that fragmentation adds up, both in cost and in the mental overhead of bouncing between tools to get a complete picture of a client.
+
+Hazel AI consolidates what you're already paying for into one platform. Holistiplan only does tax planning. Tools like Jump and Zocks only do meeting notes. Hazel does both — plus client inbox AI and portfolio analysis — under one roof. The tax planning side reads actual 1040s, paystubs, and brokerage statements directly, not a generic calculator, so the output is client-specific in a way that actually holds up in a meeting. For a fee-only firm like yours, that depth matters when clients are asking real tax questions and expecting real answers.
+
+The honest pitch is this: you're likely spending more across fragmented subscriptions than Hazel costs as a bundle, and you'd be getting more capability in return. There's a free 14-day trial with no credit card required if you want to pressure-test that before committing to anything. Hazel was built by the team behind Altruist, so it's designed specifically for how RIAs operate, not retrofitted from something else.
+
+Worth a 15-minute call this week?</div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="copy-btn" onclick="copyEmail(this, 'Replacing Holistiplan and your meeting notes tool with one platform', `Clarence,\n\nGreat Lakes Wealth is already running Holistiplan alongside Redtail, which means you've built a functional stack — but you're also paying for point solutions that don't talk to each other particularly well. At five advisors and $275M, that fragmentation adds up, both in cost and in the mental overhead of bouncing between tools to get a complete picture of a client.\n\nHazel AI consolidates what you're already paying for into one platform. Holistiplan only does tax planning. Tools like Jump and Zocks only do meeting notes. Hazel does both — plus client inbox AI and portfolio analysis — under one roof. The tax planning side reads actual 1040s, paystubs, and brokerage statements directly, not a generic calculator, so the output is client-specific in a way that actually holds up in a meeting. For a fee-only firm like yours, that depth matters when clients are asking real tax questions and expecting real answers.\n\nThe honest pitch is this: you're likely spending more across fragmented subscriptions than Hazel costs as a bundle, and you'd be getting more capability in return. There's a free 14-day trial with no credit card required if you want to pressure-test that before committing to anything. Hazel was built by the team behind Altruist, so it's designed specifically for how RIAs operate, not retrofitted from something else.\n\nWorth a 15-minute call this week?`)">Copy email</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Hudson Valley Wealth -->
+    <div class="ecard" id="ecard-5">
+      <div class="ecard-header" onclick="toggleCard('ecard-5')">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:0;">
+          <div style="width:28px;height:28px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;flex-shrink:0;">#5</div>
+          <div style="min-width:0;">
+            <div style="font-size:15px;font-weight:700;color:#111827;">Hudson Valley Wealth</div>
+            <div style="font-size:12px;color:#9ca3af;">Benjamin Kozlov</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+          <span style="background:#fffbeb;color:#b45309;border:1px solid #fde68a;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;">66/100</span>
+          <span style="background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;">Wedge</span>
+          <span class="chevron">▼</span>
+        </div>
+      </div>
+      <div class="ecard-body">
+        <div style="margin-bottom:14px;">
+          <span style="background:#f3f4f6;color:#6b7280;font-size:12px;padding:5px 12px;border-radius:6px;display:inline-block;"><strong style="color:#374151;">Subject:</strong> Saving your 6 advisors time they're already losing to admin</span>
+        </div>
+        <div class="email-text">Benjamin,
+
+Hudson Valley Wealth is growing fast — 16.8% AUM growth in a year at $315M puts you in a position where your advisors' time is genuinely the constraint. With 6 advisors on staff, the hours lost each week to meeting prep, note-taking, and client inbox management add up quickly, and that drag gets more expensive as the firm grows.
+
+Hazel AI is an all-in-one platform that cuts 5 or more hours per advisor per week on exactly those tasks — automated meeting notes, client inbox assistance, and pre-meeting client prep, all in one place. You're already using Zocks for meeting notes, which covers one piece of the puzzle, but Hazel handles the broader workflow around it so your advisors can focus on the conversations that actually grow the book. When you're ready to go further, Hazel also reads actual 1040s, paystubs, and brokerage statements to deliver real tax planning intelligence — not a generic calculator — which tends to be a natural next step for fee-based firms looking to deepen client relationships at scale. It was built by the team behind Altruist, so it's designed specifically for the way RIAs actually operate.
+
+There's a free 14-day trial with no credit card required, so the ask right now is just a conversation to see if the fit is there for Hudson Valley Wealth.
+
+Worth a 15-minute call this week?</div>
+        <div style="text-align:right;margin-top:16px;">
+          <button class="copy-btn" onclick="copyEmail(this, `Saving your 6 advisors time they're already losing to admin`, `Benjamin,\n\nHudson Valley Wealth is growing fast — 16.8% AUM growth in a year at $315M puts you in a position where your advisors' time is genuinely the constraint. With 6 advisors on staff, the hours lost each week to meeting prep, note-taking, and client inbox management add up quickly, and that drag gets more expensive as the firm grows.\n\nHazel AI is an all-in-one platform that cuts 5 or more hours per advisor per week on exactly those tasks — automated meeting notes, client inbox assistance, and pre-meeting client prep, all in one place. You're already using Zocks for meeting notes, which covers one piece of the puzzle, but Hazel handles the broader workflow around it so your advisors can focus on the conversations that actually grow the book. When you're ready to go further, Hazel also reads actual 1040s, paystubs, and brokerage statements to deliver real tax planning intelligence — not a generic calculator — which tends to be a natural next step for fee-based firms looking to deepen client relationships at scale. It was built by the team behind Altruist, so it's designed specifically for the way RIAs actually operate.\n\nThere's a free 14-day trial with no credit card required, so the ask right now is just a conversation to see if the fit is there for Hudson Valley Wealth.\n\nWorth a 15-minute call this week?`)">Copy email</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end email cards -->
+
+</div><!-- end container -->
+
+<style>
+  .ecard {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+  .ecard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+  .ecard-header:hover { background: rgba(0,0,0,0.02); }
+  .chevron {
+    font-size: 11px;
+    color: #9ca3af;
+    transition: transform 0.2s ease;
+    display: inline-block;
+  }
+  .ecard.open .chevron { transform: rotate(180deg); }
+  .ecard-body {
+    display: none;
+    border-top: 1px solid #e5e7eb;
+    padding: 20px 22px 22px;
+  }
+  .ecard.open .ecard-body { display: block; }
+  .email-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #374151;
+    white-space: pre-wrap;
+    font-family: 'Inter', sans-serif;
+  }
+  .copy-btn {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b7280;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s, color 0.15s;
+  }
+  .copy-btn:hover { background: #f3f4f6; color: #374151; }
+  .copy-btn.copied { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+</style>
+
+<script>
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.ecard.open').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+
+  function copyEmail(btn, subject, body) {
+    const full = 'Subject: ' + subject + '\n\n' + body;
+    navigator.clipboard.writeText(full).then(() => {
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy email';
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
