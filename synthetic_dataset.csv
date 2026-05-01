@@ -1,0 +1,152 @@
+firm_id,firm_name,firm_type,contact_name,email,phone,num_advisors,aum_millions,state,city,website,founded_year,fee_model_csv
+536236,Lakefront Advisory,IAR,Jessica Jones,jjones@lakefrontadvisory.com,699-315-7738,7,747.3,MO,Juarezfurt,www.lakefrontadvisory.com,1996,fee_only
+783501,Northfield Wealth Advisors,BD,Barbara Crawford,crawford@northfieldwealthadvi.com,(286) 716-3827,40,281.0,oh,Mollyville,www.northfieldwealthad.com,2011,fee_only
+593699,Platinum Capital Management,IAR,Timothy Fletcher,timothy.fletcher@platinumcapitalmanag.org,(661) 668-9260,4,82.8,NJ,Rebekahburgh,www.platinumcapitalman.com,2022,fee_only
+901467,Peak Advisors,RIA,Kelli Cole,,(717) 666-7114,6,$378M,GA,Port Pamelamouth,www.peakadvisors.com,2008,fee_only
+201913,Emerald Advisory,Hybrid,Sharon Braun,braun@emeraldadvisory.com,870-301-9017,7,322.6,TX,Tonyafurt,www.emeraldadvisory.com,2012,fee_only
+479404,Keystone Financial Advisors,BD,Dennis Leblanc,dennis.leblanc@keystonefinancialadv.com,502.303.9317,5,159.4,NJ,Jamesfort,www.keystonefinanciala.com,2000,fee_based
+490321,Southfield Asset Management,RIA,Lisa Vaughn,vaughn@southfieldassetmanag.net,(294) 539-3007,1,728.7,NY,Donaldhaven,www.southfieldassetman.com,2007,fee_only
+833442,Highland Partners,RIA,Sierra Smith,smith@highlandpartners.com,3107921420,69,776.6,OH,Alexandershire,www.highlandpartners.com,1997,fee_based
+753898,Copper Wealth,IAR,John Ballard,jballard@copperwealth.org,505-900-2771,63,510.8,FL,Maryborough,www.copperwealth.com,1993,commission_hybrid
+646571,Prairie Capital Group,RIA,Karen Adams,kadams@prairiecapitalgroup.net,248.552.7244,12,550.6,OH,Port Jonathan,www.prairiecapitalgrou.com,1993,fee_based
+505629,Midtown Wealth Management,RIA,John Vaughn,,(269) 214-5295,61,249.5,PA,Bonnieborough,www.midtownwealthmanag.com,1999,fee_only
+379963,Lone Star Financial,RIA,Brittney Manning,bmanning@lonestarfinancial.com,331-306-7347,5,127.0,FL,New Kellyhaven,www.lonestarfinancial.com,2013,fee_only
+656116,Silver Financial,IAR,Lisa Klein,lisa.klein@silverfinancial.com,(446) 780-2290,7,340.2,WA,Andrewbury,www.silverfinancial.com,2003,commission_hybrid
+218972,Eastfield Capital Management,RIA,Kevin Oconnor,oconnor@eastfieldcapitalmana.net,(449) 667-3369,3,369.8,FL,North Ronald,www.eastfieldcapitalma.com,2008,fee_based
+965322,Compass Advisors,RIA,Vincent Long,vlong@compassadvisors.net,(231) 709-9938,8,98.3,FL,Lake Holly,www.compassadvisors.com,1999,fee_only
+317782,Emerald Capital Management,RIA,Tara Wood,tara.wood@emeraldcapitalmanage.net,(292) 998-9383,11,140.5,WA,Waltersview,www.emeraldcapitalmana.com,2013,commission_hybrid
+486831,Platinum Wealth Advisors,IAR,Brian Gibson,bgibson@platinumwealthadviso.net,(987) 619-2208,2,266.5,NC,Port Matthewberg,www.platinumwealthadvi.com,2022,commission_hybrid
+230679,Peak Wealth,RIA,Jeffrey Espinoza,jespinoza@peakwealth.com,588-893-3851,7,514.8,TX,Nicoleburgh,www.peakwealth.com,2020,fee_based
+627276,Meridian Partners,RIA,Nicole Adams,nadams@meridianpartners.com,783-452-1651,1,108.4,PA,Garciaborough,www.meridianpartners.com,2010,commission_hybrid
+548377,Metro Advisors,RIA,Jennifer Chang,jchang@metroadvisors.com,318-515-7512,1,$77M,TX,Davidchester,www.metroadvisors.com,2007,fee_based
+130726,Horizon Capital,RIA,Jennifer Newman,jennifer.newman@horizoncapital.com,446.472.9743,15,399.1,VA,West Diane,www.horizoncapital.com,2010,commission_hybrid
+802448,Empire Financial,RIA,Richard Williams,richard.williams@empirefinancial.com,368.704.3301,5,559.4,FL,North Alexis,www.empirefinancial.com,2011,commission_hybrid
+976325,Urban Wealth,BD,Mario Hayes,,544.884.7624,7,-613.6,TX,East April,www.urbanwealth.com,2001,fee_only
+382602,Bluff Wealth,RIA,Denise Beasley,dbeasley@bluffwealth.org,(703) 293-8700,4,1632.4,IL,North Ronaldfurt,www.bluffwealth.com,2010,fee_only
+857065,Bay Partners,RIA,Jennifer Davidson,,551-863-2791,20,6478.8,TX,North Katrina,www.baypartners.com,2017,fee_only
+901535,Granite Partners,IAR,Jimmy Guerrero,guerrero@granitepartners.com,403-816-9341,7,1423.2,CO,New Edgartown,www.granitepartners.com,2015,commission_hybrid
+401601,Clearwater Advisors,BD,Kevin Phillips,kevin.phillips@clearwateradvisors.com,769.576.2882,5,$361M,CO,Juanburgh,www.clearwateradvisors.com,2007,fee_only
+143064,Compass Financial,IAR,Laurie Lee,,630-701-2729,2,461.2,TN,Simmonsstad,www.compassfinancial.com,2019,fee_only
+977633,Eastfield Capital,RIA,Jacob Black,jblack@eastfieldcapital.net,(850) 326-1500,23,589.8,NJ,Haneyville,www.eastfieldcapital.com,1991,fee_only
+201400,Glen Capital Group,RIA,Brent Wade,bwade@glencapitalgroup.org,748-903-8779,5,248.7,UT,East Richard,www.glencapitalgroup.com,2018,fee_only
+126225,Apex Advisory,Hybrid,Jacob Molina,jacob.molina@apexadvisory.net,295-423-4811,4,$618M,MI,Lake Anthony,www.apexadvisory.com,2011,fee_only
+110060,Glen Capital Management,RIA,Daniel Holland,dholland@glencapitalmanagemen.com,(261) 345-5584,14,139.7,CA,Jacquelineton,www.glencapitalmanagem.com,1994,fee_based
+580547,Valley Advisors,IAR,William Webb,william.webb@valleyadvisors.com,361.648.9900,3,403.1,CA,Alberttown,www.valleyadvisors.com,1996,fee_based
+115474,Silver Wealth,IAR,Zachary Gonzalez,zachary.gonzalez@silverwealth.com,(599) 471-8454,4,"$123,050,532",GA,Richardsview,www.silverwealth.com,2010,fee_only
+277934,Westfield Investment Group,RIA,Rose Smith,rose.smith@westfieldinvestmentg.com,247-450-8784,5,371.5,OH,Piercehaven,www.westfieldinvestmen.com,1996,fee_based
+943170,Lowland Wealth Management,BD,Emma Chen,echen@lowlandwealthmanagem.org,973-653-9270,3,744.6,NC,Lake Thomas,www.lowlandwealthmanag.com,2005,fee_only
+899787,Whitewater Advisory,RIA,Justin Rivera,justin.rivera@whitewateradvisory.com,(661) 905-8699,4,581.6,PA,South Suzanneland,www.whitewateradvisory.com,2017,fee_only
+270555,Eastfield Wealth Partners,RIA,Bryan Nicholson,bnicholson@eastfieldwealthpartn.com,(450) 367-8573,11,$114M,NY,Amandaside,www.eastfieldwealthpar.com,2003,commission_hybrid
+614663,Crest Investment Group,RIA,Anthony Carlson,anthony.carlson@crestinvestmentgroup.org,766-743-6632,3,83.1,FL,New Mark,www.crestinvestmentgro.com,2001,fee_only
+286340,Eastern Wealth Management,RIA,Jacob Pace,pace@easternwealthmanagem.com,8264262705,80,124.5,PA,Campbellport,www.easternwealthmanag.com,2018,fee_only
+855777,Westfield Wealth,RIA,Virginia Castro,castro@westfieldwealth.com,(230) 543-8034,13,294.2,TX,Hoovershire,www.westfieldwealth.com,1996,commission_hybrid
+602248,Atlantic Advisors,RIA,Amanda Olson,aolson@atlanticadvisors.com,267-329-5505,23,245.2,CA,East Scottport,www.atlanticadvisors.com,2003,fee_only
+793024,Harbor Wealth Partners,BD,Steven Roberson,roberson@harborwealthpartners.com,(561) 829-8126,5,655.0,CA,New Kimberly,www.harborwealthpartne.com,2018,fee_only
+438548,Emerald Financial Group,RIA,Karen Valdez,,(841) 670-1266,10,94.1,CA,Lake Ryan,www.emeraldfinancialgr.com,2007,fee_only
+455395,Lowland Asset Management,IAR,Travis Cox,cox@lowlandassetmanageme.com,(903) 685-2099,6,2479.8,PA,North Michaelland,www.lowlandassetmanage.com,2017,commission_hybrid
+395442,Prairie Financial Group,Hybrid,Stacey Schwartz,stacey.schwartz@prairiefinancialgrou.com,(633) 483-1722,26,"$113,711,338",AZ,Martinezfurt,www.prairiefinancialgr.com,1992,commission_hybrid
+901535,Granite Partners,IAR,Jimmy Guerrero,guerrero@granitepartners.com,403-816-9341,7,1423.2,CO,New Edgartown,www.granitepartners.com,2015,commission_hybrid
+543681,Prairie Investment Group,Hybrid,Jessica Maxwell,jmaxwell@prairieinvestmentgro.net,568-918-9796,15,212.1,PA,Lake Samanthaview,www.prairieinvestmentg.com,2011,commission_hybrid
+673867,Urban Advisory,RIA,Nicole Dixon,ndixon@urbanadvisory.com,476-837-3247,10,304.4,NJ,Leeview,www.urbanadvisory.com,2012,fee_based
+736565,Keystone Partners,IAR,Brian Foley,bfoley@keystonepartners.com,807-698-9633,6,89.5,New York,East Jasonmouth,www.keystonepartners.com,2017,fee_only
+223014,Shoreline Investment Group,RIA,Julie Smith,jsmith@shorelineinvestmentg.org,515-467-6892,11,395.3,IL,North Rachel,www.shorelineinvestmen.com,1999,fee_only
+255287,Meridian Financial Advisors,RIA,Joseph Carlson,jcarlson@meridianfinancialadv.com,882.305.6794,20,8916.8,Arizona,Schmidtmouth,www.meridianfinanciala.com,2011,fee_based
+377304,Suburban Advisors,IAR,Ronald Reed,ronald.reed@suburbanadvisors.com,439-682-1410,13,659.1,California,Greenechester,www.suburbanadvisors.com,1992,fee_only
+837852,Urban Financial Advisors,RIA,Annette Watson,watson@urbanfinancialadviso.net,520-789-8033,17,178.8,TN,Jefferybury,www.urbanfinancialadvi.com,1996,fee_only
+999924,Eastfield Partners,IAR,John Smith,jsmith@eastfieldpartners.net,(291) 392-8237,4,124.1,FL,North Kurtborough,www.eastfieldpartners.com,1991,fee_only
+363926,Valley Wealth Partners,RIA,Alicia Patterson,patterson@valleywealthpartners.com,(589) 537-8212,6,136.0,OR,Garrettburgh,www.valleywealthpartne.com,2008,fee_based
+162036,Eastern Capital Group,RIA,Nicholas Ewing,newing@easterncapitalgroup.com,380.237.7504,11,368.1,NY,North Jerry,www.easterncapitalgrou.com,2021,commission_hybrid
+381433,Clearwater Wealth Advisors,BD,Tony Cohen,tony.cohen@clearwaterwealthadvi.net,706-532-3979,4,219.9,NY,West Meaganhaven,www.clearwaterwealthad.com,2005,fee_based
+215266,Northfield Wealth Management,RIA,Theresa Robertson,theresa.robertson@northfieldwealthmana.com,631.738.2862,8,127.8,WA,Heatherborough,www.northfieldwealthma.com,2019,fee_based
+916332,Valley Capital,BD,Glenn Travis,gtravis@valleycapital.com,278-787-3255,14,212.4,NY,Taylorbury,www.valleycapital.com,2018,fee_only
+806774,Southfield Investment Group,RIA,Kimberly Erickson,kimberly.erickson@southfieldinvestment.org,(562) 473-7502,4,95.9,Pennsylvania,Monicaport,www.southfieldinvestme.com,2015,fee_only
+256226,Lowland Capital Group,RIA,Christine Ward,cward@lowlandcapitalgroup.net,563-848-5783,9,58.0,NJ,Port Dawn,www.lowlandcapitalgrou.com,1991,commission_hybrid
+300386,Blackstone Capital Group,RIA,Angela Hoffman,hoffman@blackstonecapitalgro.net,(961) 650-7334,5,241.8,MD,Thompsonburgh,www.blackstonecapitalg.com,2008,fee_only
+646571,Prairie Capital Group,RIA,Karen Adams,kadams@prairiecapitalgroup.net,248.552.7244,12,550.6,OH,Port Jonathan,www.prairiecapitalgrou.com,1993,fee_based
+640410,Atlantic Capital Group,RIA,Amanda Kelley,akelley@atlanticcapitalgroup.com,(287) 736-6908,12,397.1,New York,Cherylbury,www.atlanticcapitalgro.com,1994,fee_only
+869864,Bridgewater Wealth Partners,RIA,Alexandra Moore,alexandra.moore@bridgewaterwealthpar.net,(660) 453-3308,6,303.8,NY,Larsonhaven,www.bridgewaterwealthp.com,2021,commission_hybrid
+111060,Keystone Advisory,RIA,Scott Curtis,scurtis@keystoneadvisory.net,(895) 802-9199,5,768.2,TX,West Brentland,www.keystoneadvisory.com,2020,fee_only
+743937,Prairie Advisors,RIA,Sarah West,swest@prairieadvisors.com,858-738-5082,5,397.4,FL,Port Phillipton,www.prairieadvisors.com,2001,fee_only
+493696,Lakefront Capital Management,BD,Samantha Meyers,meyers@lakefrontcapitalmana.net,(368) 821-8113,69,70.6,New York,North Anthony,www.lakefrontcapitalma.com,2021,fee_only
+228093,Southern Capital,RIA,Ryan Robinson,ryan.robinson@southerncapital.com,(328) 778-4362,11,$1194M,WA,New Amy,www.southerncapital.com,1998,fee_based
+216308,Prairie Financial,RIA,Mark Dixon,mark.dixon@prairiefinancial.com,361.949.8157,3,787.5,IL,Rhondachester,www.prairiefinancial.com,2009,fee_based
+495833,Urban Partners,Hybrid,Meghan Cortez,cortez@urbanpartners.com,4282031372,3,121.9,AZ,New Katherineborough,www.urbanpartners.com,1992,commission_hybrid
+794622,Ridge Asset Management,IAR,Derek Clark,derek.clark@ridgeassetmanagement.com,4784392223,51,127.0,NC,Abigailview,www.ridgeassetmanageme.com,2019,fee_only
+899787,Whitewater Advisory,RIA,Justin Rivera,justin.rivera@whitewateradvisory.com,(395) 933-6536,4,581.6,PA,South Suzanneland,www.whitewateradvisory.com,2017,fee_only
+306909,Whitewater Wealth Advisors,RIA,Juan Yates,jyates@whitewaterwealthadvi.com,(749) 391-6993,14,365.7,TX,Coopermouth,www.whitewaterwealthad.com,2001,commission_hybrid
+869864,Bridgewater Wealth Partners,RIA,Alexandra Moore,alexandra.moore@bridgewaterwealthpar.net,(660) 453-3308,6,303.8,NY,Larsonhaven,www.bridgewaterwealthp.com,2021,commission_hybrid
+523808,Coastal Financial,IAR,Christopher Bell,cbell@coastalfinancial.net,(978) 252-4335,7,593.9,New York,West Kevinmouth,www.coastalfinancial.com,2016,fee_only
+691912,Bluff Capital Management,RIA,Terri Griffin,terri.griffin@bluffcapitalmanageme.org,719-275-6085,5,221.8,IL,Clinetown,www.bluffcapitalmanage.com,1992,fee_only
+874415,Midtown Asset Management,RIA,Brendan Villanueva,villanueva@midtownassetmanageme.net,(474) 950-2522,8,250.1,AZ,Markborough,www.midtownassetmanage.com,1998,fee_based
+256226,Lowland Capital Group,RIA,Christine Ward,cward@lowlandcapitalgroup.net,916-612-5460,9,58.0,NJ,Port Dawn,www.lowlandcapitalgrou.com,1991,commission_hybrid
+947732,Lakefront Capital,IAR,Andrew Davis,davis@lakefrontcapital.com,(464) 527-2097,36,607.9,MI,North Darrell,www.lakefrontcapital.com,1999,fee_only
+903265,Empire Wealth Advisors,BD,Tammy Griffin,tammy.griffin@empirewealthadvisors.com,(245) 611-8191,11,601.6,IL,West Michele,www.empirewealthadviso.com,2010,fee_only
+192295,Compass Partners,RIA,Kendra May,kendra.may@compasspartners.net,762.200.2489,13,372.5,NJ,North Emily,www.compasspartners.com,2011,fee_based
+758775,Clearwater Capital Group,IAR,Leslie Maldonado,maldonado@clearwatercapitalgro.com,901-675-8840,7,$56M,MN,Kennedystad,www.clearwatercapitalg.com,2020,fee_only
+210766,Blackstone Advisory,BD,Edgar Brown,edgar.brown@blackstoneadvisory.net,482-612-3356,5,248.9,TX,Wendyport,www.blackstoneadvisory.com,2009,fee_only
+654816,Horizon Partners,Hybrid,Linda Pearson,linda.pearson@horizonpartners.com,(645) 361-8433,7,393.0,FL,Wardside,www.horizonpartners.com,2013,fee_based
+133104,Bluff Capital,IAR,Kari Martinez,kmartinez@bluffcapital.net,826.682.2020,4,399.5,FL,Amyburgh,www.bluffcapital.com,2006,fee_based
+962050,Golden Gate Advisory,RIA,Kenneth Thomas,thomas@goldengateadvisory.org,287-454-2940,15,109.6,TX,Nelsonberg,www.goldengateadvisory.com,1993,fee_based
+883790,Eastern Wealth Partners,IAR,Fernando Marshall,marshall@easternwealthpartner.com,463.693.5835,18,456.3,OR,North Brent,www.easternwealthpartn.com,2013,fee_only
+310026,Prairie Wealth Management,RIA,James Herman,james.herman@prairiewealthmanagem.net,(381) 520-1950,18,126.1,PA,Roytown,www.prairiewealthmanag.com,2020,fee_only
+381770,Compass Capital Group,RIA,Michael Griffin,mgriffin@compasscapitalgroup.com,(577) 665-8996,0,"$333,181,007",FL,Port Lauren,www.compasscapitalgrou.com,2017,commission_hybrid
+428572,Bay Advisory,RIA,Sarah Moyer,sarah.moyer@bayadvisory.com,776-208-3688,22,112.8,NC,New Tracey,www.bayadvisory.com,2014,fee_only
+708093,Eastfield Wealth Advisors,Hybrid,Gabriela Duran,gduran@eastfieldwealthadvis.net,529-393-4912,4,160.9,NJ,West Thomashaven,www.eastfieldwealthadv.com,2021,commission_hybrid
+479404,Keystone Financial Advisors,BD,Dennis Leblanc,dennis.leblanc@keystonefinancialadv.com,(825) 400-4072,5,159.4,NJ,Jamesfort,www.keystonefinanciala.com,2000,fee_based
+265271,Coastal Advisory,RIA,Miranda Washington,mwashington@coastaladvisory.net,893.506.5262,7,145.2,CA,Scottstad,www.coastaladvisory.com,2004,fee_only
+321941,Urban Wealth Partners,IAR,Nicholas Burke,nburke@urbanwealthpartners.com,9677521853,5,$115M,CA,Whitefurt,www.urbanwealthpartner.com,1997,fee_based
+243167,Pacific Partners,BD,Kurt Johnson,kjohnson@pacificpartners.com,(979) 425-5785,6,345.2,NY,Davidburgh,www.pacificpartners.com,2013,fee_based
+736565,Keystone Partners,IAR,Jonathan Foley,bfoley@keystonepartners.com,807-698-9633,6,89.5,New York,East Jasonmouth,www.keystonepartners.com,2017,fee_only
+389930,Whitewater Partners,RIA,Jennifer Gill,,(746) 329-5494,3,79.2,FL,Douglasview,www.whitewaterpartners.com,1993,fee_only
+526833,Golden Gate Financial,IAR,Kendra Ali,kali@goldengatefinancial.com,861-300-1993,3,136.2,CO,East Samantha,www.goldengatefinancia.com,1996,fee_only
+467506,Glen Advisory,IAR,Debbie Martinez,dmartinez@glenadvisory.net,(587) 559-9946,3,$703M,CA,Jasonville,www.glenadvisory.com,1996,fee_only
+823378,Blackstone Investment Group,Hybrid,Christopher Hughes,christopher.hughes@blackstoneinvestment.com,546-221-4770,5,164.7,FL,North Shawnstad,www.blackstoneinvestme.com,2020,fee_only
+399607,Valley Investment Group,RIA,John Morris,morris@valleyinvestmentgrou.com,(265) 624-7678,1,56.2,IL,New Jordan,www.valleyinvestmentgr.com,2012,fee_only
+649414,Meridian Asset Management,RIA,Walter Blair,wblair@meridianassetmanagem.com,(398) 994-6724,6,114.5,CA,Lake John,www.meridianassetmanag.com,2021,fee_based
+852787,Compass Capital Management,RIA,David Aguirre,daguirre@compasscapitalmanage.org,9647988019,4,71.9,MI,Morganbury,www.compasscapitalmana.com,1994,fee_only
+802448,Empire Financial,RIA,Richard Williams,richard.williams@empirefinancial.com,671.558.6000,5,559.4,FL,North Alexis,www.empirefinancial.com,2011,commission_hybrid
+423528,Sunshine Partners,RIA,Clayton Jimenez,clayton.jimenez@sunshinepartners.com,(488) 706-8710,3,"$60,749,708",IL,North Joelberg,www.sunshinepartners.com,2008,fee_only
+452944,Highland Financial,RIA,Brandon Gutierrez,bgutierrez@highlandfinancial.net,587.280.5803,17,"$136,170,690",NY,Christophershire,www.highlandfinancial.com,2007,fee_based
+929504,Keystone Wealth Partners,RIA,James Harris,harris@keystonewealthpartne.com,874-508-4366,4,223.9,FL,Joelport,www.keystonewealthpart.com,1990,commission_hybrid
+207573,Metro Financial Advisors,Hybrid,Brian Adams,brian.adams@metrofinancialadviso.net,4276616727,5,243.5,GA,South Andreafurt,www.metrofinancialadvi.com,1999,fee_only
+587686,Valley Capital Management,IAR,Courtney Harvey,harvey@valleycapitalmanagem.org,957-837-4974,5,$99M,TX,Simschester,www.valleycapitalmanag.com,2012,fee_based
+515032,Eastfield Capital Group,RIA,David Johnson,djohnson@eastfieldcapitalgrou.com,560-424-4115,8,314.8,TX,Kimberlyburgh,www.eastfieldcapitalgr.com,1998,fee_only
+413769,Whitewater Wealth,RIA,John Black,black@whitewaterwealth.com,797-515-1436,7,393.0,GA,Michaelview,www.whitewaterwealth.com,2014,fee_only
+970068,Eastern Capital Management,RIA,Elizabeth Chen,,4203539991,2,344.0,CA,Drakeview,www.easterncapitalmana.com,2021,fee_based
+411893,Bridgewater Financial,RIA,Caitlyn Wolfe,cwolfe@bridgewaterfinancial.com,628-810-3258,4,98.7,CA,Larrymouth,www.bridgewaterfinanci.com,1993,commission_hybrid
+847332,Blackstone Wealth,IAR,Kristin Mack,kristin.mack@blackstonewealth.org,973.957.3292,3,57.8,IL,Vincentmouth,www.blackstonewealth.com,2010,fee_only
+886553,Emerald Wealth Partners,RIA,Kenneth Conrad,kconrad@emeraldwealthpartner.com,373.326.7006,4,87.5,New Jersey,Richfurt,www.emeraldwealthpartn.com,1997,fee_only
+700056,Lakefront Wealth,IAR,Cheryl Walsh,cwalsh@lakefrontwealth.com,335-862-3837,4,351.3,TX,North Derek,www.lakefrontwealth.com,2019,fee_only
+109909,Ridge Capital Group,IAR,Gregory Nelson,nelson@ridgecapitalgroup.com,2434354463,15,217.8,CA,North Alexshire,www.ridgecapitalgroup.com,1991,commission_hybrid
+628705,Mountain Wealth,BD,Cynthia Anderson,cynthia.anderson@mountainwealth.com,(545) 502-4164,5,139.7,NY,North Malikberg,www.mountainwealth.com,2006,fee_only
+605339,Clearwater Capital,RIA,Kendra Baker,,3607178688,29,57.5,TX,North Victorchester,www.clearwatercapital.com,2019,fee_only
+827691,Pinnacle Financial Group,BD,Jessica Scott,jscott@pinnaclefinancialgro.com,(926) 266-9882,4,65.8,MI,South Beth,www.pinnaclefinancialg.com,2021,fee_only
+968170,Highland Capital,RIA,Amber Stephenson,amber.stephenson@highlandcapital.org,438-253-2641,12,342.7,AZ,Garymouth,www.highlandcapital.com,2002,fee_based
+729180,Northfield Financial,RIA,Curtis Moore,cmoore@northfieldfinancial.net,(954) 236-4111,10,309.6,PA,East Brandistad,www.northfieldfinancia.com,2008,fee_only
+896922,Blackstone Advisors,RIA,Charles Hutchinson,chutchinson@blackstoneadvisors.com,5562898193,11,202.5,IL,Acostachester,www.blackstoneadvisors.com,2003,commission_hybrid
+373903,Coastal Capital Management,IAR,Rose Martin,rmartin@coastalcapitalmanage.com,7233187311,12,1767.8,NY,Danielview,www.coastalcapitalmana.com,2011,fee_based
+703853,Apex Partners,RIA,Nicole Matthews,nicole.matthews@apexpartners.org,9867631440,5,516.5,FL,South Shawnbury,www.apexpartners.com,2005,fee_only
+0,Test Entry,RIA,Test User,test@test.com,000-000-0000,1,10.0,CA,San Francisco,www.test.com,2020,fee_only
+899444,Southern Investment Group,IAR,Keith Cantu,keith.cantu@southerninvestmentgr.com,743-420-7163,16,87.0,IL,Hicksland,www.southerninvestment.com,2007,fee_only
+718849,Mountain Financial Advisors,RIA,Christopher Fleming,fleming@mountainfinancialadv.net,358.276.8692,17,249.4,PA,Laneburgh,www.mountainfinanciala.com,2021,commission_hybrid
+637333,Platinum Financial Advisors,IAR,Nicole Anderson,nicole.anderson@platinumfinancialadv.com,597.997.2387,8,149.3,CA,Port Juliehaven,www.platinumfinanciala.com,2007,fee_only
+379963,Lone Star Financial,RIA,Brittney Manning,bmanning@lonestarfinancial.com,3636159233,5,127.0,FL,New Kellyhaven,www.lonestarfinancial.com,2013,fee_only
+481995,Summit Asset Management,RIA,Kevin Mcneil,mcneil@summitassetmanagemen.com,680-398-7026,12,94.1,IL,Jodyborough,www.summitassetmanagem.com,1993,fee_based
+811332,Bay Financial Advisors,RIA,Michelle Bates,mbates@bayfinancialadvisors.org,(558) 517-7421,73,657.4,MD,Robertfort,www.bayfinancialadviso.com,1995,fee_based
+970068,Eastern Capital Management,RIA,Elizabeth Chen,,4203539991,2,344.0,CA,Drakeview,www.easterncapitalmana.com,2021,fee_based
+655736,Empire Financial Advisors,RIA,Jacob Young,jacob.young@empirefinancialadvis.com,(941) 395-1844,6,368.4,WA,South Amandaside,www.empirefinancialadv.com,1990,fee_only
+805448,Platinum Partners,RIA,Kevin Miller,,552-917-2044,14,139.4,GA,Port Jacobville,www.platinumpartners.com,2013,commission_hybrid
+309100,Summit Financial Advisors,RIA,Jill Owens,jill.owens@summitfinancialadvis.com,(552) 519-3112,3,166.3,TX,Port Barry,www.summitfinancialadv.com,1998,fee_only
+636141,Western Advisory,RIA,Krista Garcia,garcia@westernadvisory.net,(444) 259-5005,13,95.3,OH,Hoodside,www.westernadvisory.com,2012,fee_based
+343467,Meridian Wealth Management,BD,Don Holloway,don.holloway@meridianwealthmanage.org,652-553-5901,2,75.0,IL,Port Travis,www.meridianwealthmana.com,2008,fee_only
+171744,Summit Wealth Advisors,RIA,Patrick Ryan,pryan@summitwealthadvisors.com,(910) 506-1474,5,458.2,CA,North Cassandraburgh,www.summitwealthadviso.com,2005,fee_based
+720298,Glen Wealth Partners,BD,Christy Sandoval,csandoval@glenwealthpartners.com,292-257-4811,25,97.8,wa,Port Brookeport,www.glenwealthpartners.com,1999,fee_based
+593699,Platinum Capital Management,IAR,Timothy Fletcher,timothy.fletcher@platinumcapitalmanag.org,760-717-4312,4,82.8,NJ,Rebekahburgh,www.platinumcapitalman.com,2022,fee_only
+572436,Southern Financial,IAR,Traci Johnson,traci.johnson@southernfinancial.org,(452) 930-2204,4,121.2,TX,Gonzalezstad,www.southernfinancial.com,1998,fee_only
+186424,Metro Financial Group,RIA,Brian Hamilton,hamilton@metrofinancialgroup.com,(201) 418-8812,4,1212.3,FL,New Johnburgh,www.metrofinancialgrou.com,1995,fee_based
+392559,Shoreline Capital,BD,Andrew Fischer,afischer@shorelinecapital.com,(938) 480-5715,12,88.0,GA,South Justinville,www.shorelinecapital.com,2018,fee_based
+230192,Ridge Wealth,RIA,Trevor Chavez,chavez@ridgewealth.org,280-456-4216,51,1403.1,PA,South Chadton,www.ridgewealth.com,2011,commission_hybrid
+220936,Bluff Investment Group,BD,Rachel Bradford,rachel.bradford@bluffinvestmentgroup.com,(236) 766-7870,7,"$730,398,798",NY,New Theresa,www.bluffinvestmentgro.com,1992,commission_hybrid
+658136,Compass Wealth Partners,RIA,Matthew Washington,washington@compasswealthpartner.org,8952973221,7,141.9,NJ,Port Ronaldtown,www.compasswealthpartn.com,2015,fee_based
+371216,Mountain Investment Group,RIA,Kimberly Hernandez,kimberly.hernandez@mountaininvestmentgr.com,7995018598,5,295.9,TX,North Cynthiaville,www.mountaininvestment.com,1993,commission_hybrid
+854987,Meridian Wealth Advisors,RIA,Alexandria Vincent,alexandria.vincent@meridianwealthadviso.com,700-940-9037,5,9114.9,FL,Jonesborough,www.meridianwealthadvi.com,1994,commission_hybrid
