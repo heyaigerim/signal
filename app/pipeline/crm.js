@@ -1,7 +1,7 @@
 // M3: CRM search + write + conflict handling
 
 const CRM_TOKEN = 'crm_key_signal_2026';
-const BASE_URL = import.meta.env.VITE_MOCK_SERVER_URL || 'http://localhost:5001';
+const BASE_URL = import.meta.env.VITE_MOCK_SERVER_URL ?? '';
 
 async function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));

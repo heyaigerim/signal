@@ -148,8 +148,8 @@ function stageFromToolName(toolName) {
 
 async function checkServerHealth() {
   try {
-    const base = import.meta.env.VITE_MOCK_SERVER_URL || 'http://localhost:5001';
-    const res = await fetch(`${base}/health`, { signal: AbortSignal.timeout(5000) });
+    const base = import.meta.env.VITE_MOCK_SERVER_URL ?? '';
+    const res = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(5000) });
     return res.ok;
   } catch {
     return false;

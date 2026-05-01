@@ -291,6 +291,7 @@ def crm_update(firm_id):
     return jsonify({"success": True, "contact": existing, "updated_fields": updated}), 200
 
 
+@app.route("/api/health", methods=["GET"])
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({
